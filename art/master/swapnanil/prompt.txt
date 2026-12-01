@@ -1,0 +1,13 @@
+Create exactly ONE square image (1024x1024).
+
+Style: premium HD 2D game art for a dark 2.5D side-scrolling survival-horror adventure game: a clean, high-resolution hand-painted sprite illustration with crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights and clear light and shadow shapes, fine readable detail, no blur, no photo-realism, no 3D render look. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.
+
+Reference image: the attached image is an approved in-game sprite from the same game (an approved sprite from the same game): match its art style, outline weight, shading, figure size and position on the canvas; do NOT copy the man, his trench coat, his hat or his flashlight.
+
+Subject: a young Bengali software engineer sitting with a laptop, full body, side view (profile to three-quarter), clearly FACING LEFT: his face, gaze and chest turn toward the LEFT edge of the image; forward is LEFT and his back is toward the RIGHT edge. A slim young man in his mid-twenties with short black hair, light stubble and dark brown skin, a dark navy hoodie, black jeans, white sneakers; he sits on a low concrete ledge with a small open laptop on his lap, both hands on the keyboard, looking at the screen. Seated on an invisible low ledge, knees bent, feet on the ground.
+
+Size and position: one single figure, the top of the figure (including hair, headgear, raised weapons and effects) about 14 percent below the top edge of the canvas and its lowest point about 14 percent above the bottom edge (the figure about 72 percent of the canvas height), centred horizontally, generous empty green margin on every side, nothing touching or crossing the edges. The whole figure is drawn with solid, fully opaque pixels: no transparency, no semi-transparent glow, no soft aura, nothing blended with the background.
+
+Rotoscoped 2D animation look, as if traced from live-action film: realistic anatomy and proportions, clean thin dark ink linework of even weight, flat cel shading with two or three tones and hard-edged shadows, subtle hand-drawn grain, muted desaturated 1990s small-town noir palette. Match the SECOND image's style, line weight and shading exactly.
+
+Background: solid flat pure green #00FF00 everywhere outside the character, no shadow, no ground, no glow on the background.

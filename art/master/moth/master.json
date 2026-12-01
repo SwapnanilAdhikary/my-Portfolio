@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:57:50.710Z",
+  "name": "moth",
+  "subject": "a static moth monster, full body",
+  "identity_recap": "static moth monster, full body (a large night moth the size of a child, its four broad wings patterned like grey television static with black veins, a furry dark body, feathered antennae and two glowing red eyes)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      388,
+      406,
+      836,
+      877
+    ],
+    "anchor": [
+      532.5,
+      877.0
+    ],
+    "opaque_area_px": 117592,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "f585e37b2445edba111890356784a1cd7c386ffbeba987d5f7b45b0fa0fce14c",
+      "bytes": 310793,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "6a6cffb2f186a176bb1c2eca07be92901f449dcc7fe173f4ee184ef7e4ae39e4",
+      "bytes": 338533,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "efa8ac8e987a618c7830d9a7f7c50c428476a434e851201a66dcae7901b08b39",
+      "bytes": 1285008,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "2611efac4f543980e2a641e2a7d54454d3a8f38695606ad6404d9f253536e992",
+      "bytes": 1546
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "5b66b257b33223a286c3c91d8453c374a97356f4ecbe79c0e2e57d59d9db6887",
+      "bytes": 2341
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      306,
+      118,
+      988,
+      837
+    ],
+    "crop_box": [
+      300,
+      112,
+      994,
+      843
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.655076495132128,
+    "offset": [
+      188.1655076495132,
+      328.7009735744089
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 2042,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/moth",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "efa8ac8e987a618c7830d9a7f7c50c428476a434e851201a66dcae7901b08b39",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "efa8ac8e987a618c7830d9a7f7c50c428476a434e851201a66dcae7901b08b39",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        47.0,
+        148.0,
+        78.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7371349334716797,
+      "distance_from_declared": 140.51
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.024557835482113672,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 275350
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

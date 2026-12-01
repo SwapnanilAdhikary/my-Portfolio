@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:56:26.175Z",
+  "name": "audience",
+  "subject": "a theatre audience member seated, seen from behind, full body",
+  "identity_recap": "theatre audience member seated, seen from behind, full body (a dark, almost featureless silhouette of an adult in a heavy coat sitting perfectly still on an invisible seat, seen exactly from behind: the back of the head and shoulders, no face visible, near-black charcoal with only faint grey edge highlights)",
+  "facing": "back",
+  "view": "back view",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      363,
+      406,
+      661,
+      877
+    ],
+    "anchor": [
+      509.0,
+      877.0
+    ],
+    "opaque_area_px": 94462,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "fad8c76f34310669342b0a3191b76c84a8718934be51dfd9665aad0903bc1e90",
+      "bytes": 112000,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "e41dd22b03a8ae07dff8b8be1530ef8a6a0399cc681bd739890f93ae56dde388",
+      "bytes": 130182,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "899e7f2cda16eeacec1b8806f75c8222c144afa58ba16f08babe40b1c402032a",
+      "bytes": 834828,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "a21a3c4430257fccdcf4a471bbbb4ea4d407dd7ebbd6e7ad043246eabf764d4a",
+      "bytes": 1722
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "32634f8bbf3e7b7412275ef7f803abc9fa40f3c43e5167d412274b8255efe9c5",
+      "bytes": 2326
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      309,
+      138,
+      715,
+      783
+    ],
+    "crop_box": [
+      303,
+      132,
+      721,
+      789
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.7302325581395349,
+    "offset": [
+      138.12093023255812,
+      305.2279069767442
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1057,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/audience",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "899e7f2cda16eeacec1b8806f75c8222c144afa58ba16f08babe40b1c402032a",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "899e7f2cda16eeacec1b8806f75c8222c144afa58ba16f08babe40b1c402032a",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        48.0,
+        146.0,
+        82.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8306474685668945,
+      "distance_from_declared": 144.6
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.01010675755612518,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 177505
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

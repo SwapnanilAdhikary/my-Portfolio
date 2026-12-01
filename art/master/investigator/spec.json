@@ -1,0 +1,22 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "investigator",
+  "subject": "a weary night-shift investigator in a trench coat, full body",
+  "identity": "tall lean man in his thirties, short dark hair, worn brown felt fedora, stubble, long rain-darkened tan trench coat belted with collar up, dark charcoal trousers, scuffed brown shoes, black steel flashlight in near hand at his side",
+  "pose": null,
+  "recap": "weary night-shift investigator in a trench coat, full body (tall lean man in his thirties, short dark hair, worn brown felt fedora, stubble, long rain-darkened tan trench coat belted with collar up, dark charcoal trousers, scuffed brown shoes, black steel flashlight in near hand at his side)",
+  "facing": "right",
+  "facing_parts": null,
+  "view": null,
+  "class": "hero",
+  "finish": "hd",
+  "key": "#00FF00",
+  "genre": null,
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

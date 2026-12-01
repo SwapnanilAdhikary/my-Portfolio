@@ -1,0 +1,9 @@
+Create exactly ONE square image (1024x1024).
+
+The FIRST attached image is the approved master still on a flat green #00FF00 background: a young Bengali woman sitting on a riverside bench at night, full body.
+
+Reproduce the FIRST image exactly: the same single figure at exactly the same size and the same position on the canvas (the top of the figure about 13 percent below the top edge, its lowest point about 8 percent above the bottom edge, its left-most point about 24 percent from the left edge and its right-most point about 28 percent from the right edge), the same pose, side view (profile to three-quarter), facing RIGHT, the same young Bengali woman sitting on a riverside bench at night, full body (a slim young Bengali woman in her early twenties with long black hair in a loose braid over her near shoulder, small dark eyes, light brown skin, a mustard-yellow cotton kurti, a deep green dupatta draped around her shoulders, dark blue jeans, flat brown sandals; she holds a small clear glass of tea in both hands on her lap and looks ahead, calm and a little tired). Same premium HD 2D game-art style as the FIRST image: crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights, fine readable detail, no blur, no photo-realism, no 3D render look.
+
+THE ONLY CHANGE: Her dupatta (the long scarf around her shoulders) is deep maroon red instead of green. Nothing else changes. Everything else (her face, hair, braid, pose, kurti, jeans, sandals, the tea glass, the linework and the flat green background) stays exactly as in the FIRST image.
+
+Background: solid flat pure green #00FF00 everywhere outside the character, no shadow, no ground, no glow on the background. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.

@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+art/work/
+.forge/
+
+# Art pipeline intermediates: raw generations, video takes, previews and logs.
+# The game ships the finished assets in public/; the scripts, prompts and approved masters stay tracked.
+art/sets/
+art/gen/
+art/master-gen/
+art/raw/
+art/video/
+art/doctor.json
+art/audio/*.mp3
+art/audio/*.wav
+art/audio/log-*.txt
+art/voice/test.mp3
+art/photo/*.mp4
+art/photo/*.png

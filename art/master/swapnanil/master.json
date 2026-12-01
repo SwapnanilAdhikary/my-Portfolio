@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:56:25.691Z",
+  "name": "swapnanil",
+  "subject": "a young Bengali software engineer sitting with a laptop, full body",
+  "identity_recap": "young Bengali software engineer sitting with a laptop, full body (a slim young man in his mid-twenties with short black hair, light stubble and dark brown skin, a dark navy hoodie, black jeans, white sneakers; he sits on a low concrete ledge with a small open laptop on his lap, both hands on the keyboard, looking at the screen)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      277,
+      138,
+      747,
+      926
+    ],
+    "anchor": [
+      370.5,
+      926.0
+    ],
+    "opaque_area_px": 149446,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "6fba7bfc76b050e79ad98245f44253578a196c7da7ea88ede099aae8d4bbfe92",
+      "bytes": 259643,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "2d2974055dc928f10153fb19ef48f7063b91301919adcd2e9f36568fffbb8226",
+      "bytes": 309303,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "38243874fea73be43c69e07a5a63a476f8e29908696201ff7d942ced10f7ffc7",
+      "bytes": 888840,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "b2432f6a0545940bae23d17a63534e1adebb6f3336bdb270ecc3bc32b8dcb88a",
+      "bytes": 1799
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "46429d308e69e098b9ea716bd4652d2c596495bbfe5b3f22d219176d157be29a",
+      "bytes": 2393
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      275,
+      138,
+      749,
+      934
+    ],
+    "crop_box": [
+      269,
+      132,
+      755,
+      940
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.9899497487437185,
+    "offset": [
+      5.145728643216103,
+      1.3869346733668522
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1171,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/swapnanil",
+    "take": 2,
+    "source_name": "generated.png",
+    "source_sha256": "38243874fea73be43c69e07a5a63a476f8e29908696201ff7d942ced10f7ffc7",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "38243874fea73be43c69e07a5a63a476f8e29908696201ff7d942ced10f7ffc7",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        50.0,
+        145.0,
+        82.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8541126251220703,
+      "distance_from_declared": 146.03
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.01656417637053513,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 152860
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

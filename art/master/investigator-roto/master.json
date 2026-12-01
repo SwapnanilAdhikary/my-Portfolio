@@ -1,0 +1,157 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T15:49:44.930Z",
+  "name": "investigator-roto",
+  "subject": "a weary investigator in a trench coat, rotoscoped style, side profile",
+  "identity_recap": "weary investigator in a trench coat, rotoscoped style, side profile (tall lean man in his late thirties, short dark hair, stubble, worn brown fedora, tan trench coat belted with collar up, charcoal trousers, brown shoes, black flashlight held forward at chest height)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      327,
+      138,
+      697,
+      926
+    ],
+    "anchor": [
+      458.0,
+      926.0
+    ],
+    "opaque_area_px": 132079,
+    "width_limited": false
+  },
+  "key": "#309353",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "00261600c98c845c5c6ce230be448a07a5ca862244e280d2fd712f01f9a19383",
+      "bytes": 175138,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "37c441afdc58779d6438a7473ba56941334e02991025e0a126ede8932540aabd",
+      "bytes": 211518,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "e8478d9727f5d29a4a7a7ac99d0c02a45ef31db4db109335e9a36472628c19a8",
+      "bytes": 966
+    },
+    "prompt": null
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      361,
+      64,
+      789,
+      978
+    ],
+    "crop_box": [
+      355,
+      58,
+      795,
+      984
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.862144420131291,
+    "offset": [
+      16.266958424507663,
+      82.82275711159738
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1595,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      48,
+      147,
+      83
+    ]
+  },
+  "route": "hf-z-image-turbo+flux-kontext-edit",
+  "provenance": {
+    "command": "external",
+    "run": null,
+    "take": null,
+    "source_name": "investigator-roto.png",
+    "source_sha256": "37c441afdc58779d6438a7473ba56941334e02991025e0a126ede8932540aabd",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        47.0,
+        146.0,
+        83.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8296823501586914,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.02840756038430457,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 178192
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

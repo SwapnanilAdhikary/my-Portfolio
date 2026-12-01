@@ -1,0 +1,1058 @@
+{
+ "chai-stall": {
+  "url": "/sprites/chai-stall.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   324,
+   301
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   320,
+   297
+  ],
+  "pad": 2,
+  "anchor": [
+   160.0,
+   297
+  ],
+  "height": 2.7
+ },
+ "ticket-booth": {
+  "url": "/sprites/ticket-booth.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   343,
+   334
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   339,
+   330
+  ],
+  "pad": 2,
+  "anchor": [
+   169.5,
+   330
+  ],
+  "height": 3.0
+ },
+ "postbox": {
+  "url": "/sprites/postbox.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   96,
+   169
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   92,
+   165
+  ],
+  "pad": 2,
+  "anchor": [
+   46.0,
+   165
+  ],
+  "height": 1.5
+ },
+ "bench": {
+  "url": "/sprites/bench.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   215,
+   108
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   211,
+   104
+  ],
+  "pad": 2,
+  "anchor": [
+   105.5,
+   104
+  ],
+  "height": 0.95
+ },
+ "shopfront": {
+  "url": "/sprites/shopfront.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   328,
+   461
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   324,
+   457
+  ],
+  "pad": 2,
+  "anchor": [
+   162.0,
+   457
+  ],
+  "height": 4.6
+ },
+ "cafe-front": {
+  "url": "/sprites/cafe-front.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   475,
+   392
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   471,
+   388
+  ],
+  "pad": 2,
+  "anchor": [
+   235.5,
+   388
+  ],
+  "height": 4.2
+ },
+ "office-building": {
+  "url": "/sprites/office-building.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   388,
+   472
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   384,
+   468
+  ],
+  "pad": 2,
+  "anchor": [
+   192.0,
+   468
+  ],
+  "height": 8.2
+ },
+ "college-gate": {
+  "url": "/sprites/college-gate.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   450,
+   444
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   446,
+   440
+  ],
+  "pad": 2,
+  "anchor": [
+   223.0,
+   440
+  ],
+  "height": 4.3
+ },
+ "crt-desk": {
+  "url": "/sprites/crt-desk.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   168,
+   164
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   164,
+   160
+  ],
+  "pad": 2,
+  "anchor": [
+   82.0,
+   160
+  ],
+  "height": 1.45
+ },
+ "arcade": {
+  "url": "/sprites/arcade.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   170,
+   218
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   166,
+   214
+  ],
+  "pad": 2,
+  "anchor": [
+   83.0,
+   214
+  ],
+  "height": 1.95
+ },
+ "phone-table": {
+  "url": "/sprites/phone-table.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   139,
+   120
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   135,
+   116
+  ],
+  "pad": 2,
+  "anchor": [
+   67.5,
+   116
+  ],
+  "height": 1.05
+ },
+ "lamp-desk": {
+  "url": "/sprites/lamp-desk.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   143,
+   136
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   139,
+   132
+  ],
+  "pad": 2,
+  "anchor": [
+   69.5,
+   132
+  ],
+  "height": 1.2
+ },
+ "server-rack": {
+  "url": "/sprites/server-rack.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   109,
+   224
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   105,
+   220
+  ],
+  "pad": 2,
+  "anchor": [
+   52.5,
+   220
+  ],
+  "height": 2.0
+ },
+ "catalog": {
+  "url": "/sprites/catalog.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   154,
+   180
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   150,
+   176
+  ],
+  "pad": 2,
+  "anchor": [
+   75.0,
+   176
+  ],
+  "height": 1.6
+ },
+ "console": {
+  "url": "/sprites/console.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   187,
+   158
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   183,
+   154
+  ],
+  "pad": 2,
+  "anchor": [
+   91.5,
+   154
+  ],
+  "height": 1.4
+ },
+ "generator": {
+  "url": "/sprites/generator.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   140,
+   136
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   136,
+   132
+  ],
+  "pad": 2,
+  "anchor": [
+   68.0,
+   132
+  ],
+  "height": 1.2
+ },
+ "conveyor": {
+  "url": "/sprites/conveyor.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   222,
+   130
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   218,
+   126
+  ],
+  "pad": 2,
+  "anchor": [
+   109.0,
+   126
+  ],
+  "height": 1.15
+ },
+ "tape-reader": {
+  "url": "/sprites/tape-reader.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   163,
+   158
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   159,
+   154
+  ],
+  "pad": 2,
+  "anchor": [
+   79.5,
+   154
+  ],
+  "height": 1.4
+ },
+ "fusebox": {
+  "url": "/sprites/fusebox.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   106,
+   98
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   102,
+   94
+  ],
+  "pad": 2,
+  "anchor": [
+   51.0,
+   94
+  ],
+  "height": 0.85
+ },
+ "robot-cage": {
+  "url": "/sprites/robot-cage.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   274,
+   246
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   270,
+   242
+  ],
+  "pad": 2,
+  "anchor": [
+   135.0,
+   242
+  ],
+  "height": 2.2
+ },
+ "lockers": {
+  "url": "/sprites/lockers.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   241,
+   213
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   237,
+   209
+  ],
+  "pad": 2,
+  "anchor": [
+   118.5,
+   209
+  ],
+  "height": 1.9
+ },
+ "sofa": {
+  "url": "/sprites/sofa.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   236,
+   108
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   232,
+   104
+  ],
+  "pad": 2,
+  "anchor": [
+   116.0,
+   104
+  ],
+  "height": 0.95
+ },
+ "plant": {
+  "url": "/sprites/plant.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   99,
+   125
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   95,
+   121
+  ],
+  "pad": 2,
+  "anchor": [
+   47.5,
+   121
+  ],
+  "height": 1.1
+ },
+ "trophy": {
+  "url": "/sprites/trophy.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   48,
+   59
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   44,
+   55
+  ],
+  "pad": 2,
+  "anchor": [
+   22.0,
+   55
+  ],
+  "height": 0.5
+ },
+ "train-engine": {
+  "url": "/sprites/train-engine.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   554,
+   290
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   550,
+   286
+  ],
+  "pad": 2,
+  "anchor": [
+   275.0,
+   286
+  ],
+  "height": 2.6
+ },
+ "train-coach": {
+  "url": "/sprites/train-coach.png",
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "cell": [
+   674,
+   279
+  ],
+  "cols": 1,
+  "rows": 1,
+  "size": [
+   670,
+   275
+  ],
+  "pad": 2,
+  "anchor": [
+   335.0,
+   275
+  ],
+  "height": 2.5
+ },
+ "investigator-idle": {
+  "url": "/sprites/investigator-idle.png",
+  "frames": 37,
+  "fps": 23.995,
+  "loop": true,
+  "cell": [
+   89,
+   182
+  ],
+  "cols": 37,
+  "rows": 1,
+  "size": [
+   85,
+   178
+  ],
+  "pad": 2,
+  "anchor": [
+   24,
+   177
+  ],
+  "height": 1.8205
+ },
+ "investigator-walk": {
+  "url": "/sprites/investigator-walk.png",
+  "frames": 12,
+  "fps": 12.0,
+  "loop": true,
+  "cell": [
+   125,
+   186
+  ],
+  "cols": 12,
+  "rows": 1,
+  "size": [
+   121,
+   182
+  ],
+  "pad": 2,
+  "anchor": [
+   54,
+   180
+  ],
+  "height": 1.8614
+ },
+ "investigator-run": {
+  "url": "/sprites/investigator-run.png",
+  "frames": 8,
+  "fps": 11.994,
+  "loop": true,
+  "cell": [
+   165,
+   185
+  ],
+  "cols": 8,
+  "rows": 1,
+  "size": [
+   161,
+   181
+  ],
+  "pad": 2,
+  "anchor": [
+   72,
+   178
+  ],
+  "height": 1.8511
+ },
+ "investigator-aim": {
+  "url": "/sprites/investigator-aim.png",
+  "frames": 17,
+  "fps": 24.011,
+  "loop": false,
+  "cell": [
+   275,
+   182
+  ],
+  "cols": 14,
+  "rows": 2,
+  "size": [
+   271,
+   178
+  ],
+  "pad": 2,
+  "anchor": [
+   35,
+   177
+  ],
+  "height": 1.8205
+ },
+ "investigator-jump": {
+  "url": "/sprites/investigator-jump.png",
+  "frames": 22,
+  "fps": 23.991,
+  "loop": false,
+  "cell": [
+   120,
+   269
+  ],
+  "cols": 22,
+  "rows": 1,
+  "size": [
+   116,
+   265
+  ],
+  "pad": 2,
+  "anchor": [
+   44,
+   262
+  ],
+  "height": 2.7102
+ },
+ "investigator-hurt": {
+  "url": "/sprites/investigator-hurt.png",
+  "frames": 13,
+  "fps": 23.985,
+  "loop": false,
+  "cell": [
+   136,
+   184
+  ],
+  "cols": 13,
+  "rows": 1,
+  "size": [
+   132,
+   180
+  ],
+  "pad": 2,
+  "anchor": [
+   71,
+   178
+  ],
+  "height": 1.8409
+ },
+ "investigator-interact": {
+  "url": "/sprites/investigator-interact.png",
+  "frames": 22,
+  "fps": 23.991,
+  "loop": false,
+  "cell": [
+   164,
+   184
+  ],
+  "cols": 22,
+  "rows": 1,
+  "size": [
+   160,
+   180
+  ],
+  "pad": 2,
+  "anchor": [
+   23,
+   178
+  ],
+  "height": 1.8409
+ },
+ "chai-seller-idle": {
+  "url": "/sprites/chai-seller-idle.png",
+  "frames": 64,
+  "fps": 16.343,
+  "loop": true,
+  "cell": [
+   68,
+   182
+  ],
+  "cols": 60,
+  "rows": 2,
+  "size": [
+   64,
+   178
+  ],
+  "pad": 2,
+  "anchor": [
+   22.0,
+   176.0
+  ],
+  "height": 1.6687
+ },
+ "watchman-idle": {
+  "url": "/sprites/watchman-idle.png",
+  "frames": 64,
+  "fps": 16.697,
+  "loop": true,
+  "cell": [
+   107,
+   185
+  ],
+  "cols": 38,
+  "rows": 2,
+  "size": [
+   103,
+   181
+  ],
+  "pad": 2,
+  "anchor": [
+   28,
+   180
+  ],
+  "height": 1.7997
+ },
+ "swapnanil-idle": {
+  "url": "/sprites/swapnanil-idle.png",
+  "frames": 64,
+  "fps": 9.481,
+  "loop": true,
+  "cell": [
+   110,
+   184
+  ],
+  "cols": 37,
+  "rows": 2,
+  "size": [
+   106,
+   180
+  ],
+  "pad": 2,
+  "anchor": [
+   21.0,
+   178.0
+  ],
+  "height": 1.3295
+ },
+ "audience-cast": {
+  "url": "/sprites/audience-cast.png",
+  "frames": 20,
+  "fps": 21.81,
+  "loop": false,
+  "cell": [
+   118,
+   186
+  ],
+  "cols": 20,
+  "rows": 1,
+  "size": [
+   114,
+   182
+  ],
+  "pad": 2,
+  "anchor": [
+   57.0,
+   180.0
+  ],
+  "height": 1.3443
+ },
+ "wraith-idle": {
+  "url": "/sprites/wraith-idle.png",
+  "frames": 64,
+  "fps": 15.838,
+  "loop": true,
+  "cell": [
+   162,
+   186
+  ],
+  "cols": 25,
+  "rows": 3,
+  "size": [
+   158,
+   182
+  ],
+  "pad": 2,
+  "anchor": [
+   119.0,
+   180.0
+  ],
+  "height": 2.0682
+ },
+ "crawler-walk": {
+  "url": "/sprites/crawler-walk.png",
+  "frames": 57,
+  "fps": 24.0,
+  "loop": true,
+  "cell": [
+   357,
+   200
+  ],
+  "cols": 11,
+  "rows": 6,
+  "size": [
+   353,
+   196
+  ],
+  "pad": 2,
+  "anchor": [
+   204,
+   189
+  ],
+  "height": 0.8909
+ },
+ "hound-run": {
+  "url": "/sprites/hound-run.png",
+  "frames": 36,
+  "fps": 24.0,
+  "loop": true,
+  "cell": [
+   303,
+   222
+  ],
+  "cols": 13,
+  "rows": 3,
+  "size": [
+   299,
+   218
+  ],
+  "pad": 2,
+  "anchor": [
+   134,
+   205
+  ],
+  "height": 1.3625
+ },
+ "moth-idle": {
+  "url": "/sprites/moth-idle.png",
+  "frames": 16,
+  "fps": 23.988,
+  "loop": true,
+  "cell": [
+   190,
+   188
+  ],
+  "cols": 16,
+  "rows": 1,
+  "size": [
+   186,
+   184
+  ],
+  "pad": 2,
+  "anchor": [
+   70,
+   183
+  ],
+  "height": 1.3591
+ },
+ "stalker-walk": {
+  "url": "/sprites/stalker-walk.png",
+  "frames": 64,
+  "fps": 13.356,
+  "loop": true,
+  "cell": [
+   115,
+   189
+  ],
+  "cols": 35,
+  "rows": 2,
+  "size": [
+   111,
+   185
+  ],
+  "pad": 2,
+  "anchor": [
+   83,
+   181
+  ],
+  "height": 2.4176
+ },
+ "stalker-attack": {
+  "url": "/sprites/stalker-attack.png",
+  "frames": 22,
+  "fps": 23.991,
+  "loop": false,
+  "cell": [
+   218,
+   199
+  ],
+  "cols": 18,
+  "rows": 2,
+  "size": [
+   214,
+   195
+  ],
+  "pad": 2,
+  "anchor": [
+   188,
+   184
+  ],
+  "height": 2.5483
+ },
+ "wraith-attack": {
+  "url": "/sprites/wraith-attack.png",
+  "frames": 19,
+  "fps": 23.99,
+  "loop": false,
+  "cell": [
+   309,
+   200
+  ],
+  "cols": 13,
+  "rows": 2,
+  "size": [
+   305,
+   196
+  ],
+  "pad": 2,
+  "anchor": [
+   233,
+   187
+  ],
+  "height": 2.2273
+ },
+ "hound-attack": {
+  "url": "/sprites/hound-attack.png",
+  "frames": 14,
+  "fps": 24.014,
+  "loop": false,
+  "cell": [
+   496,
+   217
+  ],
+  "cols": 8,
+  "rows": 2,
+  "size": [
+   492,
+   213
+  ],
+  "pad": 2,
+  "anchor": [
+   338,
+   178
+  ],
+  "height": 1.3313
+ },
+ "chai-seller-talk": {
+  "url": "/sprites/chai-seller-talk.png",
+  "frames": 20,
+  "fps": 21.81,
+  "loop": false,
+  "cell": [
+   96,
+   182
+  ],
+  "cols": 20,
+  "rows": 1,
+  "size": [
+   92,
+   178
+  ],
+  "pad": 2,
+  "anchor": [
+   22.0,
+   177.0
+  ],
+  "height": 1.6687
+ },
+ "watchman-talk": {
+  "url": "/sprites/watchman-talk.png",
+  "frames": 20,
+  "fps": 21.81,
+  "loop": false,
+  "cell": [
+   124,
+   184
+  ],
+  "cols": 20,
+  "rows": 1,
+  "size": [
+   120,
+   180
+  ],
+  "pad": 2,
+  "anchor": [
+   33.0,
+   178.0
+  ],
+  "height": 1.7898
+ },
+ "mystery-girl-idle": {
+  "url": "/sprites/mystery-girl-idle.png",
+  "frames": 61,
+  "fps": 22.872,
+  "loop": true,
+  "cell": [
+   115,
+   183
+  ],
+  "cols": 35,
+  "rows": 2,
+  "size": [
+   111,
+   179
+  ],
+  "pad": 2,
+  "anchor": [
+   86,
+   178
+  ],
+  "height": 1.2713
+ }
+}

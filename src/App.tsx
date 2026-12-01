@@ -1,387 +1,366 @@
-import React, { useState, useEffect } from 'react';
-import {
-  GhostIcon,
-  Code2Icon,
-  BriefcaseIcon,
-  MailIcon,
-  GithubIcon,
-  LinkedinIcon,
-  GamepadIcon,
-  FolderIcon,
-  SunIcon,
-  MoonIcon
-} from 'lucide-react';
-import { SnakeGame } from './components/SnakeGame';
-import { MatrixRain } from './components/MatrixRain';
-import { HackerTyper } from './components/HackerTyper';
-import { TerminalLauncher } from './components/TerminalLauncher';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Classic } from './ui/Classic.tsx';
+import { Title } from './ui/Title.tsx';
+import { Pause } from './ui/Pause.tsx';
+import { Ending } from './ui/Ending.tsx';
+import { Photo } from './ui/Photo.tsx';
+import { Boot } from './ui/Boot.tsx';
+import { initAudio, setMuted, sfx, stopAudio, suspend, voice } from './game/audio.ts';
+import { loadSave, clearSave, type SaveState } from './game/save.ts';
+import type { Game, UI } from './game/world.ts';
+import type { Btn, Input } from './game/input.ts';
+import { popStash, stashed, type EndingId } from './game/story.ts';
+import { voiceId, splitLine, display } from './game/voiceid.ts';
+import voiced from './game/voices.json';
+import { evidence } from './data.ts';
 
-const App: React.FC = () => {
-  const [glitchText, setGlitchText] = useState<string>('');
-  const [darkMode, setDarkMode] = useState<boolean>(true);
-  const name = "Swapnanil Adhikary";
-  const title = "AI & Full-Stack Developer";
+const VOICED = new Set<string>(voiced);
+
+const OPTS_KEY = 'kuasha.opts.v1';
+type Opts = { sound: boolean; reduceFlash: boolean };
+const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loadOpts(): Opts {
+  try { return { sound: true, reduceFlash: reducedMotion(), ...JSON.parse(localStorage.getItem(OPTS_KEY) ?? '{}') }; } catch { return { sound: true, reduceFlash: reducedMotion() }; }
+}
+
+export default function App() {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const f = () => setHash(location.hash);
+    addEventListener('hashchange', f);
+    return () => removeEventListener('hashchange', f);
+  }, []);
+  return hash === '#file' ? <Classic /> : <Shell />;
+}
+
+type Choice = { id: string; label: string };
+type Dialog = { lines: string[]; done: (choice?: string) => void; choices?: Choice[] };
+
+function Shell() {
+  const debug = useMemo(() => new URLSearchParams(location.search).has('debug'), []);
+  const [phase, setPhase] = useState<'title' | 'loading' | 'playing'>('title');
+  const [opts, setOpts] = useState(loadOpts);
+  const [hasSave] = useState(() => !!loadSave());
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [prompt, setPrompt] = useState<string | null>(null);
+  const [card, setCard] = useState<{ name: string; time: string; key: number } | null>(null);
+  const [toasts, setToasts] = useState<{ id: number; text: string }[]>([]);
+  const [progress, setProgress] = useState<SaveState | null>(null);
+  const [caseOpen, setCaseOpen] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const [bars, setBars] = useState(false);   // ending cutscene: letterbox, no HUD, no controls
+  const [npm, setNpm] = useState(0);
+  const npmDone = useCallback(() => setNpm(0), []);
+  const [devMsg, setDevMsg] = useState('');
+  const [ending, setEnding] = useState<EndingId | null>(null);
+  const [fade, setFade] = useState(false);
+  const [fx, setFx] = useState<{ kind: 'flash' | 'hit' | 'dim'; key: number } | null>(null);
+  const [fps, setFps] = useState(0);
+  const [error, setError] = useState('');
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const gameRef = useRef<Game | null>(null);
+  const optsRef = useRef(opts);
+  optsRef.current = opts;
+  const lastFlash = useRef(0);
+
+  useEffect(() => { try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch { /* ignore */ } setMuted(!opts.sound); }, [opts]);
+
+  const ui = useMemo<UI>(() => ({
+    say: (lines, done, choices) => setDialog({ lines, done, choices }),
+    toast: (text) => {
+      const id = Math.random();
+      setToasts((t) => [...t.slice(-2), { id, text }]);
+      setTimeout(() => setToasts((t) => t.filter((v) => v.id !== id)), 2800);
+    },
+    room: (name, time) => setCard({ name, time, key: Math.random() }),
+    prompt: setPrompt,
+    progress: setProgress,
+    fx: (kind) => {
+      if (kind === 'fade-out') return setFade(true);
+      if (kind === 'fade-in') return setFade(false);
+      if (kind === 'bars-on' || kind === 'bars-off') return setBars(kind === 'bars-on');
+      if (kind === 'npm') return setNpm(performance.now());
+      if (kind === 'flash') {
+        // WCAG 2.3.1: never more than 3 flashes a second; "reduce flashing" swaps white for a dim pulse.
+        const now = performance.now();
+        if (now - lastFlash.current < 340) return;
+        lastFlash.current = now;
+        return setFx({ kind: optsRef.current.reduceFlash ? 'dim' : 'flash', key: now });
+      }
+      setFx({ kind: 'hit', key: performance.now() });
+    },
+    ending: (id) => setEnding(id),
+    fps: setFps,
+  }), []);
+
+  // Developer cheat: type `git stash pop` anywhere (or tap the title credits 7 times) to restore the stashed ending.
+  const unlock = useCallback(() => {
+    const msg = stashed() ? 'Nothing to pop. The stash is already applied.' : 'Dropped refs/stash@{0}. Something unfinished is back.';
+    popStash();
+    sfx.pickup();
+    if (phase === 'playing') ui.toast(`$ git stash pop · ${msg}`); else setDevMsg(`$ git stash pop · ${msg}`);
+  }, [phase, ui]);
+  useEffect(() => {
+    let buf = '';
+    const k = (e: KeyboardEvent) => {
+      if (e.key.length !== 1 || e.metaKey || e.ctrlKey || e.altKey) return;
+      buf = (buf + e.key.toLowerCase()).slice(-13);
+      if (buf === 'git stash pop') { buf = ''; unlock(); }
+    };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  }, [unlock]);
+
+  const starting = useRef(false);
+  const [askOrient, setAskOrient] = useState(false);
+  const chooseRef = useRef<((landscape: boolean) => void) | null>(null);
+  const start = useCallback(async (fresh: boolean) => {
+    if (starting.current) return;   // StrictMode/dev double effects and double clicks must not create two Games
+    starting.current = true;
+    initAudio(optsRef.current.sound);   // inside the click: browsers only allow audio after a gesture
+    // The boot card (headphones; on phones, horizontal or vertical) stays up while the engine loads.
+    const phone = !debug && matchMedia('(pointer: coarse)').matches;
+    setAskOrient(phone);
+    setPhase('loading');
+    const ready = phone
+      ? new Promise<void>((done) => { chooseRef.current = (landscape) => { if (landscape) goLandscape(); done(); }; })
+      : new Promise<void>((done) => setTimeout(done, debug ? 0 : 2600));
+    try {
+      const [{ Game }] = await Promise.all([import('./game/world.ts'), ready]);
+      if (fresh) clearSave();
+      const g = new Game(canvasRef.current!, ui, fresh ? null : loadSave(), { reduceFlash: optsRef.current.reduceFlash, debug });
+      gameRef.current = g;
+      const r = stageRef.current!.getBoundingClientRect();
+      g.resize(r.width, r.height);
+      g.start();
+      setProgress(g.state());
+      setPhase('playing');
+    } catch (e) {
+      console.error(e);
+      setError('Your browser could not start WebGL. You can still read the whole case file.');
+      setPhase('title');
+      starting.current = false;
+    }
+  }, [ui, debug]);
+
+  // ?debug starts straight into the game (used by the automated checks).
+  useEffect(() => { if (debug) void start(false); }, [debug, start]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()';
-      const randomChar = chars[Math.floor(Math.random() * chars.length)];
-      setGlitchText(randomChar);
-    }, 50);
-    return () => clearInterval(interval);
+    const el = stageRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => gameRef.current?.resize(e.contentRect.width, e.contentRect.height));
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
-  const toggleDarkMode = () => setDarkMode(!darkMode);
-  
+  useEffect(() => () => { gameRef.current?.dispose(); stopAudio(); }, []);
+
+  const game = gameRef.current;
+  const overlay = caseOpen || !!ending || photoOpen;
+  useEffect(() => {
+    if (!game) return;
+    game.paused = overlay;
+    game.input.clear();
+    game.input.held.clear();   // the touch deck unmounts under overlays; never leave a direction stuck
+  }, [game, overlay]);
+
+  useEffect(() => {
+    if (!game) return;
+    return game.input.onPress((b) => {
+      if (b === 'file' && !dialog && !ending && !photoOpen && !bars) { sfx.click(); setCaseOpen((o) => !o); }
+    });
+  }, [game, dialog, ending, photoOpen, bars]);
+
+  // The Mystery Girl's photo opens by itself the moment she hands it over (not when a save that has it loads)
+  const hadPhoto = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!progress) return;
+    const now = progress.have.includes('photo');
+    if (hadPhoto.current === false && now) setPhotoOpen(true);
+    hadPhoto.current = now;
+  }, [progress]);
+
+  useEffect(() => {
+    const f = () => suspend(document.hidden);
+    document.addEventListener('visibilitychange', f);
+    return () => document.removeEventListener('visibilitychange', f);
+  }, []);
+
+  const have = useMemo(() => new Set(progress?.have ?? []), [progress]);
+  const objective = !have.has('brief') ? 'Check the ticket booth on the platform.'
+    : !have.has('flashlight') ? 'The tunnel needs a light. Try the cyber café on G.T. Road.'
+    : !have.has('fuse') ? 'Take the old rail tunnel at the end of G.T. Road, all the way down.'
+    : !have.has('skills') ? 'Get the radio tower on G.T. Road running, then climb it.'
+    : !progress?.flags.includes('ending') ? 'Go through the door in the fog.'
+    : 'Case closed. Keep exploring, or open the file.';
+  const objectiveEl = <p className="objective"><b>NEXT</b>{objective}</p>;
+  const pct = Math.round((evidence.filter((e) => have.has(e.id)).length / evidence.length) * 100);
+
   return (
-    <div className={`${darkMode ? 'bg-black text-green-500' : 'bg-white text-black'} min-h-screen font-mono transition-all duration-500`}>
-      {/* Dark Mode Toggle */}
-      <div className="fixed top-4 right-4 z-50">
-        <button onClick={toggleDarkMode} className="p-2 border rounded hover:scale-105 transition">
-          {darkMode ? <SunIcon /> : <MoonIcon />}
-        </button>
-        
-      </div>
+    <div className="shell">
+      <div className={`stage${bars ? ' cine' : ''}`} ref={stageRef}>
+        <canvas ref={canvasRef} aria-label="TRIBENI game view" role="img" />
+        <div className="crt" aria-hidden="true" />
+        <div className={`fade${fade ? ' on' : ''}`} aria-hidden="true" />
+        {fx && <div key={fx.key} className={`fx ${fx.kind}`} aria-hidden="true" />}
+        <div className="bars" aria-hidden="true" />
+        {npm > 0 && <Npm key={npm} onDone={npmDone} />}
 
-      {/* Matrix Rain Background */}
-      {darkMode && <MatrixRain />}
-
-      <div className="container mx-auto px-4 py-16 relative z-10">
-        {/* Header */}
-        <header className="text-center mb-16">
-  <h1 className="text-6xl font-bold mb-4 relative">
-    <span className="absolute inset-0 text-red-500 animate-glitch-1">{name}</span>
-    <span className="absolute inset-0 text-blue-500 animate-glitch-2">{name}</span>
-    {name}
-  </h1>
-  <h2 className="text-2xl tracking-widest">
-    {title} {glitchText}
-  </h2>
-
-  {/* Resume Button Centered */}
-  <div className="flex justify-center items-center mt-6">
-    <div className="relative">
-      {/* Hover target only on button */}
-      <div className="resume-hover relative">
-        <button className="p-3 border-2 border-green-500 rounded-full flex items-center justify-center hover:bg-green-500 hover:text-white hover:scale-110 transition-transform duration-500 ease-in-out">
-          <BriefcaseIcon className="text-xl mr-2" />
-          <span>Resume</span>
-        </button>
-
-        {/* Resume preview shown ONLY when hovering over .resume-hover */}
-        <div className="invisible opacity-0 resume-preview absolute top-full left-1/2 transform -translate-x-1/2 mt-2 transition-opacity duration-300 bg-black text-green-500 rounded-lg shadow-lg w-[90vw] max-w-2xl pointer-events-none">
-          <div className="backdrop-blur-md bg-black/90 p-4 rounded-2xl border border-green-400">
-            <div className="w-full h-[400px]">
-              <iframe
-                src="https://drive.google.com/file/d/1yJ3Kl6Ba5Z83Q7sKacLhhR006Rud5oJr/preview"
-                width="100%"
-                height="100%"
-                allow="autoplay"
-                className="rounded-md"
-              ></iframe>
+        {phase === 'playing' && (
+          <>
+            {card && <div key={card.key} className="card" aria-live="polite"><b>{card.name}</b><span>{card.time}</span></div>}
+            <div className="hud-top">
+              <button type="button" className="hud-btn" onClick={(e) => { e.currentTarget.blur(); setOpts((o) => ({ ...o, sound: !o.sound })); }} aria-label={opts.sound ? 'Mute sound' : 'Unmute sound'}>{opts.sound ? '♪' : '×'}</button>
+              <button type="button" className="hud-btn file" disabled={!!dialog || bars} onClick={(e) => { e.currentTarget.blur(); sfx.click(); setCaseOpen(true); }}>MENU <small>{pct}%</small></button>
             </div>
-            <a
-              href="https://drive.google.com/file/d/1yJ3Kl6Ba5Z83Q7sKacLhhR006Rud5oJr"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 text-green-300 underline hover:text-green-400 text-lg"
-            >
-              Download Resume
-            </a>
-          </div>
-        </div>
+            <div className="toasts" aria-live="polite">{toasts.map((t) => <div key={t.id} className="toast">{t.text}</div>)}</div>
+            {objectiveEl}
+            <p className="keys" aria-hidden="true">← → move · E use · SPACE jump · F flash · SHIFT run · M menu</p>
+            {debug && <div className="fps">{fps} fps</div>}
+          </>
+        )}
+
+        {phase === 'loading' && <Boot ask={askOrient} onChoose={(l) => chooseRef.current?.(l)} />}
+        {phase !== 'playing' && <Title phase={phase} hasSave={hasSave} sound={opts.sound} error={error} devMsg={devMsg} onDev={unlock} onStart={start} onSound={() => setOpts((o) => ({ ...o, sound: !o.sound }))} />}
       </div>
+
+      {phase === 'playing' && !overlay && (
+        <>
+          <div className="dock">
+            {dialog ? (
+              <DialogBox key={dialog.lines.join('|')} dialog={dialog} input={game!.input} instant={opts.reduceFlash} onDone={(c) => { const d = dialog; setDialog(null); voice(null); d.done(c); }} />
+            ) : prompt ? (
+              <button type="button" className="prompt" onClick={(e) => { e.currentTarget.blur(); game!.input.down('up'); game!.input.up('up'); }}>✋ {prompt}</button>
+            ) : bars ? null : objectiveEl}
+          </div>
+          {!bars && <Deck input={game!.input} />}
+        </>
+      )}
+
+      {caseOpen && progress && game && (
+        <Pause
+          have={have} flags={progress.flags} fixed={progress.fixed} time={progress.time ?? 0} room={progress.room} status={game.status()}
+          sound={opts.sound} reduceFlash={opts.reduceFlash}
+          onSound={(v) => setOpts((o) => ({ ...o, sound: v }))}
+          onReduceFlash={(v) => { setOpts((o) => ({ ...o, reduceFlash: v })); game.setOpts({ reduceFlash: v }); }}
+          onRestart={() => { clearSave(); location.reload(); }}
+          onClose={() => setCaseOpen(false)}
+        />
+      )}
+      {photoOpen && <Photo onClose={() => setPhotoOpen(false)} />}
+      {ending && progress && (
+        <Ending id={ending} have={have} fixed={progress.fixed} time={progress.time ?? 0}
+          onClose={() => setEnding(null)} onFile={() => { setEnding(null); setCaseOpen(true); }} onTitle={() => location.reload()} />
+      )}
     </div>
-  </div>
-</header>
+  );
+}
 
+function DialogBox({ dialog, input, instant, onDone }: { dialog: Dialog; input: Input; instant: boolean; onDone(choice?: string): void }) {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [pick, setPick] = useState(0);
+  const raw = dialog.lines[i];
+  const who = splitLine(raw);
+  const line = display(who ? who.text : raw);
+  const full = instant || n >= line.length;
+  const last = i + 1 >= dialog.lines.length;
+  const choosing = full && last && !!dialog.choices?.length;
+  // a choice must be a decision, not the tail end of mashing through the lines before it
+  const [armedAt, setArmedAt] = useState(Infinity);
+  useEffect(() => { setArmedAt(choosing ? performance.now() + 1200 : Infinity); }, [choosing]);
+  // speak the line (if it was voiced) as soon as it appears; the next line cuts it off
+  useEffect(() => { const id = voiceId(raw); voice(splitLine(raw) && VOICED.has(id) ? id : null); }, [raw]);
+  useEffect(() => {
+    if (full) return;
+    const id = setTimeout(() => { setN((v) => v + 2); if (n % 8 === 0) sfx.text(); }, 22);
+    return () => clearTimeout(id);
+  }, [n, full]);
+  const advance = useCallback(() => {
+    if (!full) return setN(line.length);
+    if (choosing) { if (performance.now() < armedAt) return; sfx.click(); return onDone(dialog.choices![pick].id); }
+    if (!last) { setI(i + 1); setN(0); } else onDone();
+  }, [full, line, i, last, choosing, pick, dialog.choices, onDone, armedAt]);
+  useEffect(() => input.onPress((b) => {
+    if (choosing && (b === 'left' || b === 'right')) { sfx.text(); setPick((v) => (v + (b === 'right' ? 1 : -1) + dialog.choices!.length) % dialog.choices!.length); return; }
+    if (b === 'up' || b === 'flash' || b === 'jump') advance();
+  }), [input, advance, choosing, dialog.choices]);
+  const shown = full ? line : line.slice(0, n);
+  return (
+    <div className="dialog re-dialog" onClick={choosing ? undefined : advance} role="button" tabIndex={-1} aria-label="Continue">
+      {who && <span className="speaker">{who.speaker}</span>}
+      <p aria-hidden="true">{shown}</p>
+      <p className="sr" aria-live="polite">{who ? `${who.speaker}: ` : ''}{line}</p>
+      {choosing ? (
+        <div className="re-choices" role="listbox" aria-label="Choose">
+          {dialog.choices!.map((c, k) => (
+            <button key={c.id} type="button" role="option" aria-selected={k === pick} className={k === pick ? 'on' : ''}
+              onClick={(e) => { e.stopPropagation(); sfx.click(); onDone(c.id); }} onPointerEnter={() => setPick(k)}>{c.label}</button>
+          ))}
+        </div>
+      ) : full && <span className="more" aria-hidden="true">{last ? '■' : '▼'}</span>}
+    </div>
+  );
+}
 
-<br></br>
-        {/* Main Content */}
-        <main className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* About */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} hover:border-green-400 transition-colors`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <GhostIcon className="mr-2" />
-              ABOUT::SYSTEM
-            </h3>
-            <p className="leading-relaxed">
-              [ACCESSING PERSONNEL FILE...]<br />
-              AI enthusiast, 4x Hackathon winner, FreeLancer and full-stack engineer building tools that blend creativity with cutting-edge tech.
-              Clearance level: HIGHLY ACTIVE
-            </p>
-          </section>
+/** The chai ending's punchline, typed out like a real install. */
+function Npm({ onDone }: { onDone(): void }) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    const id = setInterval(() => { const e = performance.now() - t0; setT(e); if (e > 5600) { clearInterval(id); onDone(); } }, 40);
+    return () => clearInterval(id);
+  }, [onDone]);
+  const typed = 'npm install chai'.slice(0, Math.max(0, Math.floor((t - 300) / 75)));
+  useEffect(() => { if (typed) sfx.text(); }, [typed]);
+  const spin = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏'[Math.floor(t / 80) % 10];
+  return (
+    <div className="npm-term" role="status">
+      <p><span className="ps">~/tribeni $</span> {typed}{t < 1900 && <i className="cur">▋</i>}</p>
+      {t >= 1900 && t < 3300 && <p className="dim">{spin} reify:chai: http fetch GET 200 https://registry.npmjs.org/chai</p>}
+      {t >= 3300 && <p>added 1 package, and audited 1,338 packages in 0.2s</p>}
+      {t >= 3700 && <p className="ok">found <b>0</b> vulnerabilities</p>}
+      {t >= 4100 && <p><span className="ps">~/tribeni $</span> <i className="cur">▋</i></p>}
+    </div>
+  );
+}
 
-          {/* Skills */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} hover:border-green-400 transition-colors`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <Code2Icon className="mr-2" />
-              SKILLS::EXECUTE
-            </h3>
-            <ul className="list-disc list-inside">
-              <li>JavaScript / TypeScript</li>
-              <li>React / Next.js</li>
-              <li>Node.js / Express</li>
-              <li>Python (AI & Automation)</li>
-              <li>SQL / NoSQL</li>
-              <li>OpenCV, Gemini API, Streamlit</li>
-            </ul>
-          </section>
-
-          {/* Projects */}
-{/* Projects */}
-<section className={`p-6 border overflow-visible ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-  <h3 className="text-xl font-bold mb-4 flex items-center">
-    <FolderIcon className="mr-2" />
-    PROJECTS::SHOWCASE
-  </h3>
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {[
-      {
-        title: "Yumi Kaze (SIH 2024 Finalist)",
-        stack: "FILM model, WMS, Cloudinary",
-        desc: "AI-based video generation from weather satellite images.",
-        img: "https://i.postimg.cc/MGNnntCM/yumi.jpg",
-        github: "https://github.com/SwapnanilAdhikary/YumiKaze"
-      },
-      {
-        title: "Celebrity Look-Alike",
-        stack: "VGG Face, Deep Learning",
-        desc: "Find your celeb twin & hear their dialogues.",
-        img: "https://i.postimg.cc/8cVsHcPT/Screenshot-2025-04-05-113230.png",
-        github: "https://github.com/SwapnanilAdhikary/Celebrity_Look_alike"
-      },
-      {
-        title: "Bundy – AI Tools Platform",
-        stack: "Next.js, Stripe, Gemini Pro",
-        desc: "100+ AI tools for content creators (SaaS).",
-        img: "https://i.postimg.cc/fbJ3W1rQ/bundy.png",
-        github: "https://github.com/SwapnanilAdhikary/Bundy-the-creator"
-      },
-      {
-        title: "CVision (Hackathon Winner)",
-        stack: "Gemini API, Streamlit",
-        desc: "AI-powered job interview prep & recruitment assistant.",
-        img: "https://i.postimg.cc/XJ5pddW2/cv.png",
-        github: "https://github.com/SwapnanilAdhikary/CVision"
-      },
-    ].map((project, index) => (
+function Deck({ input }: { input: Input }) {
+  const pad = useRef<HTMLDivElement>(null);
+  const setDir = (d: Btn | null) => (['left', 'right'] as Btn[]).forEach((b) => (b === d ? input.down(b) : input.up(b)));
+  const side = (e: React.PointerEvent) => {
+    const r = pad.current!.getBoundingClientRect();
+    return e.clientX < r.left + r.width / 2 ? 'left' : 'right';
+  };
+  const hold = (b: Btn) => ({
+    onPointerDown: (e: React.PointerEvent) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); input.down(b); },
+    onPointerUp: () => input.up(b),
+    onPointerCancel: () => input.up(b),
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  });
+  return (
+    <div className="deck">
       <div
-  key={index}
-  className="relative border border-green-500/50 p-4 group hover:bg-black hover:text-green-400 transition-all z-0"
->
-
-  <h4 className="font-bold text-lg">{project.title}</h4>
-  <p className="text-sm text-green-400 mb-2">{project.stack}</p>
-  <p className="mb-2">{project.desc}</p>
-
-  {/* Overlay content that appears on hover and allows interaction */}
-  <div className="absolute top-0 left-0 w-full h-full bg-black/90 text-white opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4 text-center z-50 pointer-events-auto">
-    <img
-      src={project.img}
-      alt={project.title}
-      className="w-full h-32 object-cover mb-4 border border-green-400"
-    />
-    <p className="mb-4 text-sm">{project.desc}</p>
-    <a
-      href={project.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-green-300 underline hover:text-green-500"
-    >
-      View on GitHub
-    </a>
-  </div>
-</div>
-
-    ))}
-  </div>
-</section>
-
-
-          {/* Experience */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <BriefcaseIcon className="mr-2" />
-              EXPERIENCE::LOG
-            </h3>
-            <div className="space-y-6">
-  <div>
-    <h4 className="font-bold">Founding Engineer – Tellia (Pre-Seed Funded)</h4>
-    <p className="text-sm text-green-400">San Francisco, 2025 - Present</p>
-    <ul className="mt-2 list-disc list-inside">
-      <li>Building the voice-first OS for the field to turn calls, voice notes, and texts into structured data</li>
-      <li>Using LLMs to extract multilingual agricultural insights from unstructured, noisy inputs</li>
-      <li>Designed real-time alerting and dashboard systems to help farmers and advisors make decisions faster</li>
-      <li>Solving the last-mile tech gap in agriculture by eliminating the need for apps or typing in the field</li>
-      <li>Collaborated with agronomists to convert field operations into voice-driven workflows</li>
-    </ul>
-  </div>
-
-  <div>
-    <h4 className="font-bold">FLR Spectron – Computer Vision Intern</h4>
-    <p className="text-sm text-green-400">Remote (UK), 2024</p>
-    <ul className="mt-2 list-disc list-inside">
-      <li>Built an automated virtual staging platform for real estate imaging (SpiceHart)</li>
-      <li>Reduced training time by 20 hours using LoRA with multi-checkpoint optimization</li>
-      <li>Refined deep learning models for precise object segmentation and style transfer</li>
-    </ul>
-  </div>
-
-  <div>
-    <h4 className="font-bold">Freelance AI Developer</h4>
-    <p className="text-sm text-green-400">2023 - Present</p>
-    <ul className="mt-2 list-disc list-inside">
-      <li>Built real-world AI SaaS tools using Gemini & OpenCV</li>
-      <li>Created job screening, CV analyzers, and voice-to-notation apps</li>
-      <li>34 satisfied clients from 8 nations including Qatar, Israel, and Monaco</li>
-    </ul>
-  </div>
-
-  <div>
-    <h4 className="font-bold">Rapi Pay Intern</h4>
-    <p className="text-sm text-green-400">May 2024 - July 2024</p>
-    <ul className="mt-2 list-disc list-inside">
-      <li>Implemented real-time data communication using WebSockets</li>
-      <li>Collaborated on UI enhancements across key components</li>
-    </ul>
-  </div>
-
-  <div>
-    <h4 className='font-bold'>SOUL AI Freelancer</h4>
-    <ul className="mt-2 list-disc list-inside">
-      <li>Working on fine-tuning Tamil and Bengali LLMs</li>
-    </ul>
-  </div>
-</div>
-
-
-          </section>
-
-          {/* Hackathons */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <GhostIcon className="mr-2" />
-              HACKATHONS::VICTORY_LOG
-            </h3>
-            <div className="space-y-4">
-              <div>
-                <h4 className="font-bold">ACM-IEM Diversion 2k25 (Soul AI Track)</h4>
-                <p className="text-sm text-green-400">Built CVision – job automation tool</p>
-              </div>
-              <div>
-                <h4 className="font-bold">HackFest 2024 – NIT Durgapur</h4>
-                <p className="text-sm text-green-400">Created Bundy – AI tool marketplace</p>
-              </div>
-              <div>
-                <h4 className="font-bold">SIH 2024 Finalist</h4>
-                <p className="text-sm text-green-400">Built Yumi Kaze-Frame interpolation for weather maps</p>
-              </div>
-              <div>
-                <h4 className="font-bold">HACK BYTE 2.0</h4>
-                <p className="text-sm text-green-400">GodSpeed Winner</p>
-              </div>
-            </div>
-          </section>
-
-
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-  <h3 className="text-xl font-bold mb-4 flex items-center">
-    <GithubIcon className="mr-2" />
-    GITHUB::CONTRIBUTION_STREAK
-  </h3>
-  <div className="flex justify-center">
-    <img
-      src="https://github-readme-streak-stats.herokuapp.com?user=SwapnanilAdhikary&theme=tokyonight&date_format=M%20j%5B%2C%20Y%5D"
-      alt="GitHub Streak"
-      className="border border-green-500"
-    />
-  </div>
-</section>
-
-
-<section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-  <h3 className="text-xl font-bold mb-4 flex items-center">
-    <Code2Icon className="mr-2" />
-    LEETCODE::DAILY_HEATMAP
-  </h3>
-  <div className="flex justify-center">
-    <img
-      src={`https://leetcard.jacoblin.cool/SwapnanilAdhikary?theme=dark&font=monospace&ext=contest`}
-      alt="LeetCode Stats"
-      className="border border-green-500"
-    />
-  </div>
-</section>
-
-
-
-          {/* Entertainment: Snake */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <GamepadIcon className="mr-2" />
-              ENTERTAINMENT::SNAKE_MODULE
-            </h3>
-            <div className="flex justify-center">
-              <SnakeGame />
-            </div>
-          </section>
-
-          {/* Entertainment: HackerTyper */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <GamepadIcon className="mr-2" />
-              HACKER::TYPER_MODULE
-            </h3>
-            <HackerTyper />
-          </section>
-
-          {/* Entertainment: Terminal Launcher */}
-          <section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-            <h3 className="text-xl font-bold mb-4 flex items-center">
-              <GamepadIcon className="mr-2" />
-              TERMINAL::LAUNCHER
-            </h3>
-            <TerminalLauncher />
-          </section>
-          {/* Doom */}
-<section className={`p-6 border ${darkMode ? 'bg-black/50 border-green-500' : 'bg-gray-100 border-gray-400'} md:col-span-2`}>
-  <h3 className="text-xl font-bold mb-4 flex items-center">
-    <GamepadIcon className="mr-2" />
-    ENTERTAINMENT::DOOM_MODULE
-  </h3>
-  <div className="flex justify-center">
-    <iframe
-      title="Doom Game"
-      src="https://js-dos.com/games/doom.exe.html"
-      width="640"
-      height="480"
-      className="border-4 border-green-500"
-    ></iframe>
-  </div>
-</section>
-        </main>
-
-        {/* Footer */}
-        <footer className="mt-16 text-center">
-          <div className="flex justify-center space-x-6">
-            <a href="mailto:adhikaryswapnanil@gmail.com" className="hover:text-green-400 transition-colors">
-              <MailIcon />
-            </a>
-            <a href="https://github.com/SwapnanilAdhikary" className="hover:text-green-400 transition-colors">
-              <GithubIcon />
-            </a>
-            <a href="https://www.linkedin.com/in/swapnanil-adhikary-786375254/" className="hover:text-green-400 transition-colors">
-              <LinkedinIcon />
-            </a>
-          </div>
-          <p className="mt-4 text-sm">
-            SYSTEM.OUT.TIMESTAMP: {new Date().getFullYear()}
-          </p>
-        </footer>
+        className="pad" ref={pad} role="group" aria-label="Move"
+        onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); setDir(side(e)); }}
+        onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) setDir(side(e)); }}
+        onPointerUp={() => setDir(null)} onPointerCancel={() => setDir(null)} onContextMenu={(e) => e.preventDefault()}
+      >
+        <span aria-hidden="true">◀</span><span aria-hidden="true">▶</span>
+      </div>
+      <div className="acts">
+        <button type="button" className="act use" aria-label="Use / talk / enter" {...hold('up')}>✋</button>
+        <button type="button" className="act jump" aria-label="Jump" {...hold('jump')}>⤒</button>
+        <button type="button" className="act flash" aria-label="Flash the light" {...hold('flash')}>⚡</button>
       </div>
     </div>
   );
-};
+}
 
-export default App;
+/** Horizontal, as far as the browser allows: fullscreen + orientation lock works on Android; iOS can only be asked. */
+function goLandscape() {
+  const o = screen.orientation as ScreenOrientation & { lock?(kind: string): Promise<void> };
+  document.documentElement.requestFullscreen?.().then(() => o.lock?.('landscape')).catch(() => { /* iOS / desktop: the boot card asks them to turn it */ });
+}

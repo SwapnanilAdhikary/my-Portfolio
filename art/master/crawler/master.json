@@ -1,0 +1,183 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:57:33.793Z",
+  "name": "crawler",
+  "subject": "a cable crawler monster, full body",
+  "identity_recap": "cable crawler monster, full body (a low, spider-like crawling creature built from tangled black cables, cracked green circuit boards and bent copper wires, six thin cable legs, a cluster of glowing red LED eyes at the front)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      224,
+      406,
+      1000,
+      877
+    ],
+    "anchor": [
+      627.0,
+      877.0
+    ],
+    "opaque_area_px": 121030,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "7392b0412eb448c5297dbad7b68ffe4fabc1c79bbbb29f15447ac8438ab49657",
+      "bytes": 300241,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "b027a9111da41d1777a45c0a089fcd6020377c0375e954c79883bb9b5a79a6ee",
+      "bytes": 361081,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "86b4847b7b497029cfcad22985c8676431afcf33eec53b5a7d274d3f539221a7",
+      "bytes": 1017182,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "89c442a968f04ec4b7167be6eb8e884f9354aa322fab605bf56ca302088fbdaf",
+      "bytes": 1550
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "b8a79e2d654e6ab944eac84dc948198841542007c3ecb45cc9cbd0df603dd8fa",
+      "bytes": 1633
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      168,
+      305,
+      958,
+      785
+    ],
+    "crop_box": [
+      162,
+      299,
+      964,
+      791
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.98125,
+    "offset": [
+      59.55624999999998,
+      106.71875
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 3350,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "edit",
+    "run": "../../master-gen/crawler-edit1",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "86b4847b7b497029cfcad22985c8676431afcf33eec53b5a7d274d3f539221a7",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "86b4847b7b497029cfcad22985c8676431afcf33eec53b5a7d274d3f539221a7",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": {
+      "from": {
+        "path": "../../master-gen/crawler/takes/take-02/generated.png",
+        "sha256": "9cce5b640eeae9fee372fa30c37fdff821ea9c905de67f25709bbed51b389e56"
+      },
+      "change": "recolour every circuit board on the creature from green to a dark burnt amber-brown with dull copper traces, so nothing on the creature is green; keep the flat pure green background exactly as it is"
+    }
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        52.0,
+        148.0,
+        78.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8785343170166016,
+      "distance_from_declared": 142.26
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.06310812823910368,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 127543
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

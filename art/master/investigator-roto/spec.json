@@ -1,0 +1,22 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "investigator-roto",
+  "subject": "a weary investigator in a trench coat, rotoscoped style, side profile",
+  "identity": "tall lean man in his late thirties, short dark hair, stubble, worn brown fedora, tan trench coat belted with collar up, charcoal trousers, brown shoes, black flashlight held forward at chest height",
+  "pose": null,
+  "recap": "weary investigator in a trench coat, rotoscoped style, side profile (tall lean man in his late thirties, short dark hair, stubble, worn brown fedora, tan trench coat belted with collar up, charcoal trousers, brown shoes, black flashlight held forward at chest height)",
+  "facing": "right",
+  "facing_parts": null,
+  "view": null,
+  "class": "hero",
+  "finish": "hd",
+  "key": "#309353",
+  "genre": null,
+  "pronoun": "they",
+  "identity_ref": null,
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": null
+}

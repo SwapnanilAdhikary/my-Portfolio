@@ -1,0 +1,9 @@
+Create exactly ONE square image (1024x1024).
+
+The FIRST attached image is the approved master still on a flat green #00FF00 background: a cable crawler monster, full body.
+
+Reproduce the FIRST image exactly: the same single figure at exactly the same size and the same position on the canvas (the top of the figure about 30 percent below the top edge, its lowest point about 23 percent above the bottom edge, its left-most point about 17 percent from the left edge and its right-most point about 6 percent from the right edge), the same pose, side view (profile to three-quarter), facing LEFT, the same cable crawler monster, full body (a low, spider-like crawling creature built from tangled black cables, cracked green circuit boards and bent copper wires, six thin cable legs, a cluster of glowing red LED eyes at the front). Same premium HD 2D game-art style as the FIRST image: crisp sharp edges, a clean dark outline, rich but controlled colours, cel shading with soft highlights, fine readable detail, no blur, no photo-realism, no 3D render look.
+
+THE ONLY CHANGE: recolour every circuit board on the creature from green to a dark burnt amber-brown with dull copper traces, so nothing on the creature is green; keep the flat pure green background exactly as it is. Everything else (costume, colours, silhouette, proportions, pose, held items and framing) stays exactly as in the FIRST image.
+
+Background: solid flat pure green #00FF00 everywhere outside the character, no shadow, no ground, no glow on the background. No text, no letters, no numbers, no logo, no watermark, no signature, no UI, no border, no frame, no grid.

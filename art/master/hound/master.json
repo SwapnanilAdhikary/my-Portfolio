@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:57:50.161Z",
+  "name": "hound",
+  "subject": "a null hound monster, full body",
+  "identity_recap": "null hound monster, full body (a gaunt, starving black dog made of glitching dark pixels and smoke, exposed ribs, a long snout with jagged teeth, glowing red eyes, its edges breaking into square pixel fragments)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      274,
+      406,
+      950,
+      877
+    ],
+    "anchor": [
+      590.0,
+      877.0
+    ],
+    "opaque_area_px": 124944,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "945893614bad97a4df80f135d5ea1eaad3ada80e8f814a198dd1071c0435ceb8",
+      "bytes": 241952,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "83f9a7f9a797bc44db3649e7b2fae419d988ceb4df8bf4b7e3c35aacc2d84567",
+      "bytes": 286614,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "47ae94798a6e8f1ce06564cde0a5dca8559ec4afdccce961d84f8051f8ec8a6f",
+      "bytes": 971763,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "9b4e506e41dc1dd3c464596c1a374ba05cd2e5f0810901b77d6452235ee74dc9",
+      "bytes": 1541
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "d418549ff2194ee2726216f7be82513eb30807b4014b9e0b3993641bac458942",
+      "bytes": 2336
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      130,
+      278,
+      984,
+      874
+    ],
+    "crop_box": [
+      124,
+      272,
+      990,
+      880
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.790268456375839,
+    "offset": [
+      171.8204697986577,
+      186.30536912751677
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 3449,
+    "subject_parts": 24,
+    "ignored_parts": 1,
+    "ignored_px": 8,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/hound",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "47ae94798a6e8f1ce06564cde0a5dca8559ec4afdccce961d84f8051f8ec8a6f",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "47ae94798a6e8f1ce06564cde0a5dca8559ec4afdccce961d84f8051f8ec8a6f",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        46.0,
+        146.0,
+        79.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8079681396484375,
+      "distance_from_declared": 142.26
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.030433658502630193,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 201126
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

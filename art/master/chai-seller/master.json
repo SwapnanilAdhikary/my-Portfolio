@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:54:14.737Z",
+  "name": "chai-seller",
+  "subject": "an elderly Bengali roadside tea seller, full body",
+  "identity_recap": "elderly Bengali roadside tea seller, full body (a thin man in his sixties with grey stubble and a lined kind face, a knitted navy-blue woollen monkey cap, a maroon woollen shawl wrapped over a cream kurta, loose brown trousers, worn rubber sandals; he holds a small dented aluminium tea kettle by its handle in his near hand at waist height)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      389,
+      138,
+      635,
+      926
+    ],
+    "anchor": [
+      515.0,
+      926.0
+    ],
+    "opaque_area_px": 120596,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "9a94f891444ebf30d202a2030e2ffde1e370e19943258ab7afbfb702997ad32d",
+      "bytes": 232023,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "a4a99a34411710f6c41abd941c2d5d2af6b5b352083a2e5c6c7076967ee0f795",
+      "bytes": 277567,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "9f8b3121a9e295c0cfc7afb98744ee9ffa08ce7c725d9c2a62b35e411751f3c6",
+      "bytes": 921238,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "6c2d81553c7e218fb801d989fdfde11a5af1d8e392ff3c6a94c57d32ec193609",
+      "bytes": 1788
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "a2ef7448d32cf95e71f76da8255fe4309843ae35903d1dd4a3f3dc8de457c09b",
+      "bytes": 2369
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      360,
+      110,
+      621,
+      946
+    ],
+    "crop_box": [
+      354,
+      104,
+      627,
+      952
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.9425837320574163,
+    "offset": [
+      49.662679425837325,
+      34.315789473684205
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1155,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/chai-seller",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "9f8b3121a9e295c0cfc7afb98744ee9ffa08ce7c725d9c2a62b35e411751f3c6",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "9f8b3121a9e295c0cfc7afb98744ee9ffa08ce7c725d9c2a62b35e411751f3c6",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        49.0,
+        145.0,
+        82.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8700981140136719,
+      "distance_from_declared": 145.69
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.01852668077103902,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 136128
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

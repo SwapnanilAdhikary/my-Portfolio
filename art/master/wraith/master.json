@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:56:26.742Z",
+  "name": "wraith",
+  "subject": "a floating static wraith monster, full body",
+  "identity_recap": "floating static wraith monster, full body (a tall hooded wraith made of black television static and torn black cloth, no legs, its lower body dissolving into flickering static, long thin clawed hands, two small piercing red eyes in the dark hood)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      411,
+      406,
+      816,
+      878
+    ],
+    "anchor": [
+      718.5,
+      878.0
+    ],
+    "opaque_area_px": 67274,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "b7b3472468b480d3dd7fe07e38c3eb4dcb8583998890451d9f884d281afbba27",
+      "bytes": 165624,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "3e03b218007933c38435616a573bba74743ced2f15e95068af623b129745c9b1",
+      "bytes": 194380,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "114129a331f5ab8631badddbd915c222b278db7963cd7750c3d1e4a22fba869a",
+      "bytes": 1022588,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "0a2f25dbdd95cf8ed684aed247a5af7c4a6faacc1b50c14cf2aa8016d7a7caf7",
+      "bytes": 1616
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "213459c385944556252a7238e5287be9a387d99cd979dc27d1cd46e972d92088",
+      "bytes": 2375
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      228,
+      134,
+      861,
+      879
+    ],
+    "crop_box": [
+      222,
+      128,
+      867,
+      885
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.6322147651006711,
+    "offset": [
+      267.7590604026846,
+      321.2832214765101
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 2827,
+    "subject_parts": 4,
+    "ignored_parts": 4,
+    "ignored_px": 27,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/wraith",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "114129a331f5ab8631badddbd915c222b278db7963cd7750c3d1e4a22fba869a",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "114129a331f5ab8631badddbd915c222b278db7963cd7750c3d1e4a22fba869a",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        47.0,
+        146.0,
+        81.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8380231857299805,
+      "distance_from_declared": 143.7
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.04036355491636115,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 169658
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

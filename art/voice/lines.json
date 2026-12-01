@@ -1,0 +1,362 @@
+[
+ {
+  "id": "403e4b2b",
+  "speaker": "DETECTIVE",
+  "text": "[tired] 11:58. Last local from Bandel. I'm the only one who got off."
+ },
+ {
+  "id": "842bf4b3",
+  "speaker": "DETECTIVE",
+  "text": "Tribeni. Three rivers are supposed to meet here. I can see one river and a lot of fog."
+ },
+ {
+  "id": "3bd9081b",
+  "speaker": "DETECTIVE",
+  "text": "The job's a missing person. Swapnanil Adhikary, software engineer. No photo in the file, just a list of things he built."
+ },
+ {
+  "id": "ce830980",
+  "speaker": "DETECTIVE",
+  "text": "[quietly] Client's name is smudged. I don't remember taking the case, either. Must've been a long week."
+ },
+ {
+  "id": "1685fe69",
+  "speaker": "DETECTIVE",
+  "text": "Tea stall first. Somebody at a tea stall always knows something."
+ },
+ {
+  "id": "88736d1a",
+  "speaker": "PHONE",
+  "text": "[whispers] Hey. It's me. When you get to the bottom of the tunnel, don't hang around. Take the fuse and come back up. Okay. Bye."
+ },
+ {
+  "id": "bd21017a",
+  "speaker": "RADIO",
+  "text": "[tired] Okay, it's recording. Uh... three twelve AM. Can't sleep again."
+ },
+ {
+  "id": "3179ecc6",
+  "speaker": "RADIO",
+  "text": "I keep thinking the best thing I'll ever do already happened. Some hackathon in second year. Which is stupid, I know."
+ },
+ {
+  "id": "86147efe",
+  "speaker": "RADIO",
+  "text": "Maybe I should just pick one language and stop. Python for the agents, Rust for the low-level stuff, Go for the queue... okay, that's three. Great."
+ },
+ {
+  "id": "0f4fd887",
+  "speaker": "RADIO",
+  "text": "[softly] Anyway. If someone actually hears this, I'm on the roof. Come up around sunrise."
+ },
+ {
+  "id": "b259126a",
+  "speaker": "SWAPNANIL",
+  "text": "One sec. Let me just push this."
+ },
+ {
+  "id": "96bfd3c4",
+  "speaker": "SWAPNANIL",
+  "text": "Okay. Hi. [laughs] Sorry. You've been walking around all night, huh? Your shoes are soaked."
+ },
+ {
+  "id": "8026a06c",
+  "speaker": "SWAPNANIL",
+  "text": "I saw you on the café cameras. Then the offices. You went all the way down the tunnel too? I don't even go down there."
+ },
+ {
+  "id": "5b2f9a4f",
+  "speaker": "SWAPNANIL",
+  "text": "You came to find out what happened to me, right? Whether I peaked in second year. [pause] I know. I wrote the file."
+ },
+ {
+  "id": "01ca788d",
+  "speaker": "SWAPNANIL",
+  "text": "I'm fine. I'm at Tellia now, in Paris. Voice agents, and all the boring stuff underneath them that nobody sees. It's going okay. Mostly."
+ },
+ {
+  "id": "161dccd6",
+  "speaker": "SWAPNANIL",
+  "text": "So... you want to sit, or?"
+ },
+ {
+  "id": "1935c8b0",
+  "speaker": "DETECTIVE",
+  "text": "[quietly] He was here. I just didn't look properly."
+ },
+ {
+  "id": "a8224237",
+  "speaker": "DETECTIVE",
+  "text": "I skipped too much. He was in the rooms I didn't bother with."
+ },
+ {
+  "id": "37c648bc",
+  "speaker": "CHAI SELLER",
+  "text": "Cha? Sit, sit. Everyone calls me Haru-da. This rain isn't stopping tonight."
+ },
+ {
+  "id": "f56bd7ba",
+  "speaker": "CHAI SELLER",
+  "text": "Swapnanil? You're not police, no? Police don't say please."
+ },
+ {
+  "id": "845660ae",
+  "speaker": "CHAI SELLER",
+  "text": "Good boy. Came every night around two. Lemon tea, no sugar, laptop open on the bench."
+ },
+ {
+  "id": "3c0b0b28",
+  "speaker": "CHAI SELLER",
+  "text": "Once he showed me something he made. You talk, it decides. I asked, can it decide my electricity bill? He laughed for five minutes."
+ },
+ {
+  "id": "6b6b2bc3",
+  "speaker": "CHAI SELLER",
+  "text": "[lowers voice] Two weeks he hasn't come. And that radio tower keeps playing at night. Nobody's up there."
+ },
+ {
+  "id": "e0c9791f",
+  "speaker": "CHAI SELLER",
+  "text": "You know, you look a bit like him. Older. Tired. Same way of standing, hands in the pockets."
+ },
+ {
+  "id": "6c23fd9c",
+  "speaker": "CHAI SELLER",
+  "text": "[chuckles] Don't make that face. He made that exact face."
+ },
+ {
+  "id": "85189f33",
+  "speaker": "CHAI SELLER",
+  "text": "His mother used to come and complain to me. Not eating, not sleeping, only computer."
+ },
+ {
+  "id": "3ca75793",
+  "speaker": "CHAI SELLER",
+  "text": "I told her, boudi, let him be. Some boys go to the gym. This one builds things."
+ },
+ {
+  "id": "442b9c6c",
+  "speaker": "CHAI SELLER",
+  "text": "[softly] But these last few months he wasn't building much. Just sat there looking at the screen."
+ },
+ {
+  "id": "f8fe51f0",
+  "speaker": "CHAI SELLER",
+  "text": "Here, take this. Lemon tea, no sugar."
+ },
+ {
+  "id": "5cc79bc8",
+  "speaker": "CHAI SELLER",
+  "text": "If you find him, give it to him. He'll say he doesn't want it, then finish it in one go."
+ },
+ {
+  "id": "6d253bca",
+  "speaker": "CHAI SELLER",
+  "text": "Go, go. And don't go in that tunnel without a torch, beta. I'm serious."
+ },
+ {
+  "id": "57e25691",
+  "speaker": "WATCHMAN",
+  "text": "Name? Sign the register. Time also."
+ },
+ {
+  "id": "5692dae9",
+  "speaker": "WATCHMAN",
+  "text": "The engineer boy? He's worked every floor of this building. Delhi company, England company, Paris company. Don't ask me how. I only open the gate."
+ },
+ {
+  "id": "47b94b91",
+  "speaker": "WATCHMAN",
+  "text": "He left a key with me. Said somebody in a long coat would come for it. [pause] Long coat. Okay. Take."
+ },
+ {
+  "id": "322b3dfd",
+  "speaker": "WATCHMAN",
+  "text": "He never took the lift. Always the stairs, two at a time."
+ },
+ {
+  "id": "32efd2ef",
+  "speaker": "WATCHMAN",
+  "text": "I asked him once, why the hurry? He said, Kaku, if I slow down I'll start thinking."
+ },
+ {
+  "id": "5d81a55c",
+  "speaker": "WATCHMAN",
+  "text": "Night shift, you see things. Last month the third floor lights were on, nobody inside. Printer printing by itself."
+ },
+ {
+  "id": "7c70cc6a",
+  "speaker": "WATCHMAN",
+  "text": "[quietly] Everything ends up in that tunnel. Rats, rainwater, his old projects. Don't ask me."
+ },
+ {
+  "id": "8f799b8f",
+  "speaker": "WATCHMAN",
+  "text": "Twenty-six years on this gate. He's the only one who ever brought me tea."
+ },
+ {
+  "id": "78e0e7fa",
+  "speaker": "WATCHMAN",
+  "text": "[sighs] Go. Stairs are at the back. Lift is not working."
+ },
+ {
+  "id": "894417df",
+  "speaker": "WATCHMAN",
+  "text": "Lift is not working. Lift has never been working."
+ },
+ {
+  "id": "b84cfe61",
+  "speaker": "MYSTERY GIRL",
+  "text": "If you're here to ask about him, I don't know where he is."
+ },
+ {
+  "id": "ead738fd",
+  "speaker": "MYSTERY GIRL",
+  "text": "[sighs] Sorry. Long day. Who sent you?"
+ },
+ {
+  "id": "84f83f4d",
+  "speaker": "MYSTERY GIRL",
+  "text": "...That's his handwriting. On your folder. I'd know it anywhere, it's terrible."
+ },
+ {
+  "id": "06f2820d",
+  "speaker": "MYSTERY GIRL",
+  "text": "We used to sit here on Sundays in college. Placement season. He was teaching me DSA."
+ },
+ {
+  "id": "e9531209",
+  "speaker": "MYSTERY GIRL",
+  "text": "He did it with chai glasses. This one's the root, these two are its children. Then he'd drink the root and say, okay, now rebalance it."
+ },
+ {
+  "id": "7e29adc1",
+  "speaker": "MYSTERY GIRL",
+  "text": "[laughs] I got placed. Not because of the glasses."
+ },
+ {
+  "id": "f51e399b",
+  "speaker": "MYSTERY GIRL",
+  "text": "Then the internships started. Delhi, then some UK company on a laptop, then Paris. Every week it was, I'll call you this weekend."
+ },
+ {
+  "id": "80a7ed80",
+  "speaker": "MYSTERY GIRL",
+  "text": "I'm not angry. People get busy. I just stopped keeping the weekend free."
+ },
+ {
+  "id": "fa8beb03",
+  "speaker": "MYSTERY GIRL",
+  "text": "Don't tell him I said anything."
+ },
+ {
+  "id": "ef4a078f",
+  "speaker": "MYSTERY GIRL",
+  "text": "[pause] Actually, give him this. Tell him the ghat's still here. Same step. He'll know."
+ },
+ {
+  "id": "1ba81f76",
+  "speaker": "MYSTERY GIRL",
+  "text": "Go on, you'll miss the sunrise. He never missed one. Never slept, that's why."
+ },
+ {
+  "id": "df1ba894",
+  "speaker": "DETECTIVE",
+  "text": "Nah. You're fine. You don't need me up here."
+ },
+ {
+  "id": "76fc58e1",
+  "speaker": "SWAPNANIL",
+  "text": "[whispers] Was it all...?"
+ },
+ {
+  "id": "62144e09",
+  "speaker": "SWAPNANIL",
+  "text": "This is the inference engine. It's slow. I'll fix it tomorrow."
+ },
+ {
+  "id": "739088f3",
+  "speaker": "DETECTIVE",
+  "text": "You said that yesterday."
+ },
+ {
+  "id": "ddf6c387",
+  "speaker": "SWAPNANIL",
+  "text": "[laughs] Yeah. I did."
+ },
+ {
+  "id": "83dee312",
+  "speaker": "SWAPNANIL",
+  "text": "Okay. One more project. A small one."
+ },
+ {
+  "id": "ec7e14e2",
+  "speaker": "CHAI SELLER",
+  "text": "[softly] He'll come."
+ },
+ {
+  "id": "34f71516",
+  "speaker": "SWAPNANIL",
+  "text": "Wait. Is this from Haru-da's stall?"
+ },
+ {
+  "id": "a4477ee5",
+  "speaker": "SWAPNANIL",
+  "text": "[laughs] Lemon, no sugar. He remembered."
+ },
+ {
+  "id": "47c5b940",
+  "speaker": "SWAPNANIL",
+  "text": "Okay. Okay, that's it. That's what was missing. Not sleep. Not a plan. Chai."
+ },
+ {
+  "id": "d12cf784",
+  "speaker": "DETECTIVE",
+  "text": "[deadpan] I fought a ghost in a tunnel for this."
+ },
+ {
+  "id": "8ecc1e9d",
+  "speaker": "CHAI SELLER",
+  "text": "Lemon, no sugar. Second one's free."
+ },
+ {
+  "id": "603cf7ca",
+  "speaker": "SWAPNANIL",
+  "text": "You said that last time."
+ },
+ {
+  "id": "18affbd3",
+  "speaker": "CHAI SELLER",
+  "text": "[chuckles] And last time you paid anyway. Drink."
+ },
+ {
+  "id": "266a35ef",
+  "speaker": "SWAPNANIL",
+  "text": "[quietly] Where did you get this?"
+ },
+ {
+  "id": "70a0bc95",
+  "speaker": "SWAPNANIL",
+  "text": "...She still goes there? Every Sunday?"
+ },
+ {
+  "id": "1c64b8e8",
+  "speaker": "SWAPNANIL",
+  "text": "[laughs softly] I still have her notebook."
+ },
+ {
+  "id": "9a6fbce5",
+  "speaker": "MYSTERY GIRL",
+  "text": "You're late."
+ },
+ {
+  "id": "bde8f92d",
+  "speaker": "SWAPNANIL",
+  "text": "Train was late."
+ },
+ {
+  "id": "bde5bbbc",
+  "speaker": "MYSTERY GIRL",
+  "text": "[laughs] The train is always late. Sit."
+ }
+]

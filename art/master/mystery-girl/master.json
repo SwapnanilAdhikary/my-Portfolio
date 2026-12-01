@@ -1,0 +1,183 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-12-01T11:02:52.147Z",
+  "name": "mystery-girl",
+  "subject": "a young Bengali woman sitting on a riverside bench at night, full body",
+  "identity_recap": "young Bengali woman sitting on a riverside bench at night, full body (a slim young Bengali woman in her early twenties with long black hair in a loose braid over her near shoulder, small dark eyes, light brown skin, a mustard-yellow cotton kurti, a deep green dupatta draped around her shoulders, dark blue jeans, flat brown sandals; she holds a small clear glass of tea in both hands on her lap and looks ahead, calm and a little tired)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      269,
+      138,
+      755,
+      926
+    ],
+    "anchor": [
+      661.0,
+      926.0
+    ],
+    "opaque_area_px": 157611,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "ce1df250db7873222893ee3469e0042f13235c26e08e49b0dd39ec5099cd0289",
+      "bytes": 312287,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "61f95d17afe5409732a13751f7341e40cb0a1a842b794b17a834a77cf27893e1",
+      "bytes": 371354,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "21b756e7f5142379bd2c22e3b6257ecd1fcb3c2a9be23862ece5c8b1812f2758",
+      "bytes": 990331,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "0bc77ab75f059d5d2c63f74df6d2a758b4471a1a62c51b20cf6e2d04ff82bf2c",
+      "bytes": 2047
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "0d2002bf6b1f3d82d09f18ec16c61446a3b7d559eaf28ce254f5c51ec7732031",
+      "bytes": 1830
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      247,
+      137,
+      742,
+      940
+    ],
+    "crop_box": [
+      241,
+      131,
+      748,
+      946
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.9813200498132005,
+    "offset": [
+      26.737235367372364,
+      3.5591531755915184
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1510,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "edit",
+    "run": "../../master-gen/mystery-girl-maroon",
+    "take": 1,
+    "source_name": "generated.png",
+    "source_sha256": "21b756e7f5142379bd2c22e3b6257ecd1fcb3c2a9be23862ece5c8b1812f2758",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "21b756e7f5142379bd2c22e3b6257ecd1fcb3c2a9be23862ece5c8b1812f2758",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": {
+      "from": {
+        "path": "../../master-gen/mystery-girl/takes/take-01/generated.png",
+        "sha256": "77e1479d2fa318b27af260eb08681c5fe3bd05dbbdf0fe8b5b5c37bc03c60237"
+      },
+      "change": "Her dupatta (the long scarf around her shoulders) is deep maroon red instead of green. Nothing else changes."
+    }
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        48.0,
+        156.0,
+        71.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8432378768920898,
+      "distance_from_declared": 130.94
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.021347699050401753,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 164280
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

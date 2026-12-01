@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T16:54:16.065Z",
+  "name": "watchman",
+  "subject": "a tired Indian night watchman, full body",
+  "identity_recap": "tired Indian night watchman, full body (a stocky man in his fifties with a thick grey moustache, a faded khaki uniform shirt and trousers, a khaki peaked cap, a brown leather belt, black boots; he holds a long wooden lathi stick upright in his near hand with its tip on the ground)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      345,
+      138,
+      679,
+      926
+    ],
+    "anchor": [
+      474.5,
+      926.0
+    ],
+    "opaque_area_px": 122973,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "4f68a200e885c7a27a4ec8d68122bece43ad3bfec1cbb259e28799c534482453",
+      "bytes": 257925,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "6cd51e13a2c066315b4bceb510b2c13594cfa4a454f444fc7a3e30adad286c28",
+      "bytes": 308032,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "8976f37d32eb807e47f45fd550c059525ca2b38d53d70d9e0435d2909ff24741",
+      "bytes": 985689,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "4cd6c6ea1647b5d489e88b7a411b8307f46a22f1e347c7cab66c9b5b6622045c",
+      "bytes": 1662
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "e805c06ca279cec46a6d77b9d1e8e8b38f2c6ca563070ed3288fae23d437059e",
+      "bytes": 2306
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      360,
+      100,
+      723,
+      959
+    ],
+    "crop_box": [
+      354,
+      94,
+      729,
+      965
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.9173457508731082,
+    "offset": [
+      15.257275902211916,
+      46.265424912689184
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1453,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/watchman",
+    "take": 2,
+    "source_name": "generated.png",
+    "source_sha256": "8976f37d32eb807e47f45fd550c059525ca2b38d53d70d9e0435d2909ff24741",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "8976f37d32eb807e47f45fd550c059525ca2b38d53d70d9e0435d2909ff24741",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        50.0,
+        146.0,
+        82.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8600254058837891,
+      "distance_from_declared": 145.28
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.019180678858296173,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 146658
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

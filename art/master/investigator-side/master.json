@@ -1,0 +1,157 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-11-30T15:41:05.653Z",
+  "name": "investigator-side",
+  "subject": "a weary night-shift investigator in a trench coat, full body, side profile",
+  "identity_recap": "weary night-shift investigator in a trench coat, full body, side profile (tall lean man in his thirties, short dark hair, worn brown felt fedora, stubble, long rain-darkened tan trench coat belted with collar up, dark charcoal trousers, scuffed brown shoes, black steel flashlight held forward at chest height)",
+  "facing": "right",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      352,
+      138,
+      672,
+      926
+    ],
+    "anchor": [
+      496.5,
+      926.0
+    ],
+    "opaque_area_px": 139368,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "8e2f9817752a09d8c5dca950c3a27eff43682fd7addce7d7b30808798482e2b8",
+      "bytes": 165456,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "e65791c06a3b0b75928722192c1c7dd0417122d574903156fc79aa7d481783cc",
+      "bytes": 195046,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "e48fb2f1fce9ec91bb1a773e001e32b54254020a624e36fd871d169e71431003",
+      "bytes": 223968,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "fb10b5ee3bab0ac7074357416951f50c2e57a8a20ee0a03efa231fef7e23fe3c",
+      "bytes": 1052
+    },
+    "prompt": null
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      335,
+      61,
+      706,
+      975
+    ],
+    "crop_box": [
+      329,
+      55,
+      712,
+      981
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.862144420131291,
+    "offset": [
+      63.253829321663034,
+      85.40919037199126
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 2100,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "hf-z-image-turbo+flux-kontext-edit",
+  "provenance": {
+    "command": "external",
+    "run": null,
+    "take": null,
+    "source_name": "investigator-side.png",
+    "source_sha256": "e48fb2f1fce9ec91bb1a773e001e32b54254020a624e36fd871d169e71431003",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        31.0,
+        204.0,
+        64.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8179702758789062,
+      "distance_from_declared": 87.51
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.035515423538627654,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 188932
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "chai-seller",
+  "subject": "an elderly Bengali roadside tea seller, full body",
+  "identity": "a thin man in his sixties with grey stubble and a lined kind face, a knitted navy-blue woollen monkey cap, a maroon woollen shawl wrapped over a cream kurta, loose brown trousers, worn rubber sandals; he holds a small dented aluminium tea kettle by its handle in his near hand at waist height",
+  "pose": "standing upright, relaxed",
+  "recap": "elderly Bengali roadside tea seller, full body (a thin man in his sixties with grey stubble and a lined kind face, a knitted navy-blue woollen monkey cap, a maroon woollen shawl wrapped over a cream kurta, loose brown trousers, worn rubber sandals; he holds a small dented aluminium tea kettle by its handle in his near hand at waist height)",
+  "facing": "right",
+  "facing_parts": null,
+  "view": null,
+  "class": "hero",
+  "finish": "hd",
+  "key": "#00FF00",
+  "genre": "a dark 2.5D side-scrolling survival-horror adventure game",
+  "pronoun": "he",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../investigator-roto/master.png",
+    "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+    "what": "an approved sprite from the same game",
+    "do_not_copy": "the man, his trench coat, his hat or his flashlight"
+  },
+  "allowed_text": null,
+  "extra_bans": [],
+  "opaque_parts": null,
+  "extra": "Rotoscoped 2D animation look, as if traced from live-action film: realistic anatomy and proportions, clean thin dark ink linework of even weight, flat cel shading with two or three tones and hard-edged shadows, subtle hand-drawn grain, muted desaturated 1990s small-town noir palette. Match the SECOND image's style, line weight and shading exactly."
+}

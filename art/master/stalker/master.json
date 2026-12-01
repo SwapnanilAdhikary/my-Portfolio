@@ -1,0 +1,177 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "0.6.0"
+  },
+  "created": "2026-12-01T09:15:49.038Z",
+  "name": "stalker",
+  "subject": "a tall stalker with an old CRT television for a head, full body",
+  "identity_recap": "tall stalker with an old CRT television for a head, full body (an unnaturally tall, thin figure in a rumpled black 1990s suit and narrow black tie, very long arms and pale bony hands, and instead of a head an old boxy CRT television set whose screen shows grey static with a faint pale face pressed behind the glass; the TV casing is dark brown wood-grain plastic with a cracked antenna)",
+  "facing": "left",
+  "view": "side view (profile to three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      534,
+      406,
+      690,
+      877
+    ],
+    "anchor": [
+      616.0,
+      877.0
+    ],
+    "opaque_area_px": 39580,
+    "width_limited": false
+  },
+  "key": "#00FF00",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "331dae077d8acae09d0fa25a16f83f7ffb5740f76aabe0be8aeacd86fbbc96fc",
+      "bytes": 90448,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "919ce1bbaa3cc54cdbd010526314fc444521dd4fe579a74d30d53f342477f3c4",
+      "bytes": 108441,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.png",
+      "sha256": "0c91619bd056fe08334bec93ed710385a771b9a532ae0125c50876686986659a",
+      "bytes": 911238,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "fc69ecd537e2b8d0f800319c903d2aadc969d696ab2d268c7695c15d01c49a5b",
+      "bytes": 1898
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "b3b340d8eae8cafb59256a74888df95c342530db29cf5261165ae42618e05186",
+      "bytes": 2515
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../investigator-roto/master.png",
+      "sha256": "180aa949527adca02425f01b3d5841c6810ba6e37c6354c05c56c7b551b096ce",
+      "bytes": 146440,
+      "what": "an approved sprite from the same game"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      381,
+      69,
+      672,
+      946
+    ],
+    "crop_box": [
+      375,
+      63,
+      678,
+      952
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.5370581527936146,
+    "offset": [
+      329.23888255416193,
+      368.9429874572406
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 1769,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      0,
+      255,
+      0
+    ]
+  },
+  "route": "api:fal",
+  "provenance": {
+    "command": "generate",
+    "run": "../../master-gen/stalker",
+    "take": 2,
+    "source_name": "generated.png",
+    "source_sha256": "0c91619bd056fe08334bec93ed710385a771b9a532ae0125c50876686986659a",
+    "media": {
+      "status": "ok",
+      "route": "api:fal",
+      "sha256": "0c91619bd056fe08334bec93ed710385a771b9a532ae0125c50876686986659a",
+      "estimateUsd": 0.08,
+      "kind": "image",
+      "label": "fal.ai API (fal-ai/nano-banana-2/edit)",
+      "model": "fal-ai/nano-banana-2/edit"
+    },
+    "media_cli_source": "sibling",
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        47.0,
+        146.0,
+        81.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8681125640869141,
+      "distance_from_declared": 143.7
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.028103265525402564,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 137742
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}
