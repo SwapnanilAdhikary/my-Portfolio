@@ -13,7 +13,6 @@ type Props = { phase: string; hasSave: boolean; sound: boolean; error: string; d
 const ABOUT: Record<string, string> = {
   continue: 'Pick up where you left off.',
   new: 'Arrive in Tribeni on the last local train. About twenty minutes.',
-  files: 'Skip the game and read the case file: the resume, the projects, how to reach him.',
   sound: 'Music, voices and effects.',
 };
 
@@ -79,17 +78,15 @@ export function Title(p: Props) {
               <nav className="re-menu" ref={menu} aria-label="Main menu">
                 {p.hasSave && <button type="button" {...item('continue')} onClick={() => p.onStart(false)}>CONTINUE</button>}
                 <button type="button" {...item('new')} onClick={() => p.onStart(true)}>NEW GAME</button>
-                <a href="#file" {...item('files')}>FILES</a>
                 <button type="button" {...item('sound')} onClick={p.onSound}>SOUND <span className="re-val">{p.sound ? 'ON' : 'OFF'}</span></button>
               </nav>
               <p className="re-about" aria-live="polite">{ABOUT[focus]}</p>
             </>
           )}
-          {p.error && <p className="error" role="alert">{p.error}</p>}
+          {p.error && <p className="error" role="alert">{p.error} <a href="#file">Read it here →</a></p>}   {/* the only way to the plain file: when the game can't run */}
         </div>
       </div>
 
-      <a className="re-recruiter" href="#file">Recruiter? Read the file →</a>
       {(p.devMsg || (taps >= 3 && taps < 7)) && <p className="re-dev" role="status">{p.devMsg || `You are now ${7 - taps} steps away from being a developer.`}</p>}
       <footer className="re-foot">
         <p className="re-endings">ENDINGS FOUND {found} / {MAIN_ENDINGS.length}{star ? ' ★' : ''}</p>

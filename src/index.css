@@ -242,7 +242,6 @@ html:has(.classic), body:has(.classic) { background: var(--paper); }
 .re-keys { margin: 0; font-family: var(--display); font-size: 11px; letter-spacing: .2em; color: #8f897b; }
 .re-keys kbd { font-family: inherit; border: 1px solid #5b4b2e; padding: 1px 6px; margin: 0 4px; color: var(--re-gold); }
 @media (pointer: coarse) { .re-keys { display: none; } }
-.re-recruiter { position: absolute; z-index: 3; top: max(14px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); font-family: var(--serif); font-size: 17px; color: var(--re-gold); }
 @media (max-width: 760px) {
   .re-left { left: 20px; width: calc(100% - 40px); top: 47%; }
   .re-logo h1 { font-size: clamp(44px, 15vw, 72px); }

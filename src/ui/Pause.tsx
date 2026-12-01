@@ -149,7 +149,6 @@ export function Pause(p: Props) {
             <label><input type="checkbox" checked={p.sound} onChange={(e) => p.onSound(e.target.checked)} /> Sound and voices</label>
             <label><input type="checkbox" checked={p.reduceFlash} onChange={(e) => p.onReduceFlash(e.target.checked)} /> Reduce flashing</label>
             <p>← → move · E use · SPACE jump · F flash · SHIFT run · M / ESC menu</p>
-            <p><a href="#file">Read the whole file without playing →</a></p>
             <button className="danger" onClick={() => { if (confirm('Start a new case? Progress will be lost.')) p.onRestart(); }}>NEW GAME</button>
           </div>
         )}
